@@ -103,7 +103,7 @@ Apply these drawing-semantic rules:
 - `VIEW_SOURCE_CONSISTENCY`: every principal/section/end/detail view maps to the same authoritative 3D model or shared parameter skeleton and declared transform; separately eyeballed proportions fail.
 - `VIEW_SEMANTICS_CONSISTENCY`: labels such as section, cutaway, detail, schematic, or principle diagram agree with actual cutting-plane, hatch, visibility, and abstraction behavior.
 - `DELIVERABLE_SCOPE_IDENTITY`: the title and advertised object are supported by the component/functional coverage matrix. A crank-slider outline with valve/port/ignition context removed cannot be presented as a complete four-stroke engine assembly drawing.
-- `PLOT_SCALE_CONSISTENCY`: title-block scale agrees with actual layout/viewport/PDF transform. Fit-to-page output cannot carry `1:1` or another numeric engineering scale; use an approved `NTS`/non-scale declaration and record plot mode `FIT`.
+- `PLOT_SCALE_CONSISTENCY`: title-block scale agrees with actual layout/viewport/PDF transform. Formal GB/T drawings must declare a fixed `GB/T 14690-1993` ratio (underline individual out-of-scale dimensions per `GB/T 4458.4-2003` instead of using `NTS`). Fit-to-page output is limited to non-formal previews/concepts, cannot carry `1:1` or another numeric engineering scale, must use an explicit non-scale declaration such as `非比例` / `自适应预览` (or `NTS` only in English/foreign templates), and records plot mode `FIT`.
 - `FINAL_VISUAL_INTEGRITY`: stable final views contain no unexplained isolated lines, protruding fragments, unowned thin lines, open material boundaries, or foreground/background occlusion errors.
 
 ### Consumer-product design review overlay

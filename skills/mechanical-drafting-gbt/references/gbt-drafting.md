@@ -9,6 +9,8 @@ Use the following standards as the core baseline. Their status was checked on th
 - GB/T 4457.4-2002, Mechanical drawings - General principles of presentation - Lines.
 - GB/T 4458.4-2003, Mechanical drawings - Dimensioning.
 - GB/T 4458.5-2003, Mechanical drawings - Indication of tolerances for size and of fits.
+- GB/T 4458.6-2002, Mechanical drawings - General principles of presentation - Sections and cuts.
+- GB/T 14665-2012, Mechanical engineering CAD drawing rules.
 - GB/T 14689-2008, Technical drawings - Sizes and layout of drawing sheets.
 - GB/T 14690-1993, Technical drawings - Scales.
 - GB/T 14691-1993, Technical drawings - Lettering.
@@ -16,6 +18,7 @@ Use the following standards as the core baseline. Their status was checked on th
 - GB/T 17451-1998, Technical drawings - General principles of presentation - Views.
 - GB/T 17452-1998, Technical drawings - General principles of presentation - Sections and cuts.
 - GB/T 17453-2005, Technical drawings - General principles of presentation - Indicating areas on cuts and sections.
+- GB/T 18229-2000, CAD engineering drawing rules.
 - GB/T 10609.1-2008, Technical drawings - Title blocks.
 
 ### Apply when required by the drawing
@@ -50,23 +53,25 @@ Official metadata source: National Public Service Platform for Standards, State 
 
 - Use first-angle projection as the GB/T workflow default only when the user, approved project template, and source drawing leave the method unspecified. Record that assumption; never mix first-angle view placement with a third-angle symbol or title-block declaration.
 - Use the applicable standard sheet/frame and place the title block in the standard lower-right location unless an approved organization template defines another valid arrangement. Verify fields, orientation, and plot margins on the actual sheet.
-- Use a Chinese engineering lettering style that satisfies the selected GB/T 14691 edition, including required Chinese-character proportions and plotted height/stroke. AutoCAD font mappings such as `gbenor`/`gbcbig`, SimHei, or FangSong are implementation-specific fallbacks; verify glyph coverage, substitutions, width/proportion, symbols, and PDF output rather than declaring compliance from the filename.
+- Chinese engineering lettering must satisfy `GB/T 14691-1993` and `GB/T 14665-2012`: use Changfangsong (长仿宋体) with width-to-height ratio approximately `0.7` (width factor `0.67`–`0.7`), plotted heights from the standard series (`1.8, 2.5, 3.5, 5, 7, 10, 14, 20 mm`), and Chinese character height not less than `3.5 mm`. AutoCAD SHX pairs such as `gbenor.shx`/`gbcbig.shx` (or equivalent GB SHX) and TrueType FangSong (`仿宋` / `仿宋_GB2312`) configured with width factor `0.7` are practical implementations; SimHei (黑体) does not satisfy GB/T 14691 Changfangsong lettering and must not be used as a default GB/T fallback on formal drawings. Verify glyph coverage, substitutions, width factor, symbols, and PDF output rather than declaring compliance from the filename.
 
-### Line hierarchy
+### Line hierarchy and CAD layers (GB/T 4457.4-2002 & GB/T 14665-2012)
 
-- Visible outlines and visible edges: thick continuous line.
-- Dimension, extension, leader, hatch, and projection lines: thin continuous line.
-- Axes and lines of symmetry: thin chain line, extending slightly beyond the outline.
-- Hidden edges: thin dashed line. Omit them in a section when they reduce clarity and add no necessary information.
-- Select widths from the applicable standard series for the sheet and scale. Keep the thick-to-thin ratio visually distinct; approximately 2:1 is a practical target, not a universal fixed width.
+- Prefer an approved organization GB/T `.dwt` template; otherwise configure layers according to `GB/T 14665-2012` / `GB/T 18229-2000` with a 2:1 thick-to-thin lineweight group (`d` / `d/2`, commonly `0.5 mm`/`0.25 mm` or `0.7 mm`/`0.35 mm` depending on sheet size) and monochrome `.ctb` plotting:
+  - Visible outlines and visible edges (`粗实线` / `OUTLINE`): thick continuous (`d`), recommended screen color Green (ACI 3).
+  - Dimension, extension, leader, hatch, and projection lines (`细实线` / `THIN`, `剖面线` / `HATCH`, `尺寸标注` / `DIM`, `文字` / `TEXT`): thin continuous (`d/2`), recommended screen color White/Black (ACI 7) or template-defined color.
+  - Hidden edges (`细虚线` / `HIDDEN`): thin dashed (`d/2`), recommended screen color Yellow (ACI 2). Omit hidden lines in a section when they reduce clarity and add no necessary information.
+  - Axes and lines of symmetry (`细点画线` / `CENTER`): thin chain (`d/2`), recommended screen color Red (ACI 1), extending slightly beyond the outline.
+  - Adjacent auxiliary parts or extreme-position outlines (`细双点画线` / `PHANTOM`): thin double-dashed chain (`d/2`), recommended screen color Magenta (ACI 6).
+- English ASCII layer names (`OUTLINE`, `THIN`, `HIDDEN`, `CENTER`, `PHANTOM`, `HATCH`, `DIM`, `TEXT`) are compatibility aliases only when a tool/bridge cannot handle Chinese layer names; they must preserve the same GB/T 14665 line types, lineweights, and monochrome plot rules.
 
 ### Text and symbols
 
-- Use one technical lettering family and one text-height system.
-- Choose plotted text heights from the applicable lettering series. A 3.5 mm dimension/note height is a common CAD default, not a universal requirement.
+- Use one technical lettering family (Changfangsong per `GB/T 14691-1993`) and one text-height system from the standard series (`1.8, 2.5, 3.5, 5, 7, 10, 14, 20 mm`).
+- Keep Chinese character height `>= 3.5 mm` (`3.5 mm` is standard for typical dimensions/notes; `5 mm` or `7 mm` for section labels and drawing titles) and width factor ~`0.7` (`0.67`–`0.7`).
 - Use the diameter symbol before cylindrical sizes and `R` before radii.
 - Write fits with the size as one requirement, for example diameter 50 with tolerance zone `h6`; use the CAD application's proper diameter symbol rather than relying on a literal control code in exported output.
-- Use `x` or the configured multiplication symbol consistently. Avoid `deg` when the CAD font can display a degree symbol.
+- Use `×` (or `x` only if the font lacks `×`) consistently. Avoid `deg` when the CAD font can display `°`.
 
 ### Dimensioning
 
@@ -74,7 +79,10 @@ Official metadata source: National Public Service Platform for Standards, State 
 - Place the shortest dimension nearest the object and larger overall dimensions outside it.
 - Avoid dimension-line crossings and extension-line crossings. Do not use object outlines as dimension lines.
 - Dimension from functional or datum surfaces. Avoid a fully closed chain unless one dimension is explicitly reference-only.
+- Follow `GB/T 4458.4-2003` linear dimension text orientation: default to Method 1 — place numbers above the dimension line with horizontal dimensions upright (head up) and vertical dimensions rotated 90° CCW (head facing left); avoid placing linear dimensions in the 30° shaded zone, or use a horizontal leader when unavoidable. Use uniform horizontal numbers inside interrupted non-horizontal dimension lines (Method 2) only when explicitly specified for the entire sheet.
 - Place shaft diameters in the longitudinal view with the diameter symbol. Place axial lengths below or above the view in aligned tiers.
+- Indicate 45-degree chamfers using the `GB/T 4458.4-2003` simplified notation `C` + leg length (for example `C2`), and non-45-degree chamfers with leg length and angle (for example `2×30°`).
+- For an individual dimension intentionally not drawn to scale on a GB/T drawing, underline the dimension number with a thick continuous line per `GB/T 4458.4-2003`.
 - Use extension lines perpendicular to the measured feature and dimension lines parallel to it.
 - Arrowheads, text, offsets, and spacing must be uniform throughout the sheet.
 
@@ -82,8 +90,8 @@ Official metadata source: National Public Service Platform for Standards, State 
 
 - Keep views aligned according to the selected projection method. Do not mix first-angle and third-angle placement, and show the projection symbol when required by the drawing or organization.
 - Draw the keyway correctly in longitudinal and end views. The end-view circle must be interrupted at the keyway opening.
-- A section view requires a cutting plane and matching identifiers unless its location and convention make the meaning unambiguous.
-- Use view names that match the actual representation. A view labeled as a section/cutaway must have a valid cutting relationship, visibility treatment, and hatch/section semantics; otherwise label it as an end view, schematic, principle diagram, or concept view as applicable.
+- Under `GB/T 17452-1998` and `GB/T 4458.6-2002`, a section view requires a thick-line cutting-plane symbol, projection arrows, and matching uppercase letter identifiers (`A-A` centered above the section view, rather than the English `SECTION A-A` unless a bilingual/foreign template requires it) unless its location and convention make the meaning unambiguous.
+- Use view names that match the actual representation. A view labeled as a section/cutaway (such as `A-A`) must have a valid cutting relationship, visibility treatment, and hatch/section semantics; otherwise label it as an end view, schematic, principle diagram, or concept view as applicable.
 - Hatch only cut material. Keep one angle and spacing for the same part, usually 45 degrees with even spacing.
 - Do not hatch holes, slots, keyways, or space outside the material boundary.
 
@@ -102,13 +110,13 @@ Instantiate at least these release DRC rules when applicable:
 - `GBT_THREAD_REPRESENTATION`: external/internal boundaries, end view, termination, section behavior, and callout match the selected standard edition.
 - `GBT_GEAR_REPRESENTATION`, `GBT_SPLINE_REPRESENTATION`, `GBT_SPRING_REPRESENTATION`, `GBT_CENTRE_HOLE_REPRESENTATION`, and `GBT_BEARING_REPRESENTATION`: the selected representation level and related annotations/BOM agree with geometry and purpose.
 - `VIEW_SEMANTICS_CONSISTENCY`: view name, cutting plane, hatching, visibility, abstraction, and component coverage agree.
-- `PLOT_SCALE_CONSISTENCY`: title-block numeric scale agrees with actual plotted transform; fit-to-page output uses an approved non-scale declaration such as `NTS` and records plot mode `FIT`.
+- `PLOT_SCALE_CONSISTENCY`: title-block numeric scale (per `GB/T 14690-1993`, e.g., `1:1`, `1:2`) agrees with actual plotted transform; formal GB/T drawings must not use `NTS` in the scale box (underline individual out-of-scale dimensions per `GB/T 4458.4-2003`). Fit-to-page output is restricted to non-formal previews/concepts, must carry an explicit non-scale declaration such as `非比例` / `自适应预览` (or `NTS` only in English/foreign templates), and records plot mode `FIT`.
 
 Each result must record the standard edition, drawing/view/entity IDs, representation level, evidence, and any unsupported semantic object. A visually familiar symbol without traceable applicability is not a pass.
 
 ### Shaft-specific checklist
 
-- End chamfers are represented geometrically and dimensioned once, for example `2x45 degrees` at each applicable end.
+- End chamfers are represented geometrically and dimensioned once: under `GB/T 4458.4-2003`, indicate 45-degree chamfers with the simplified `C` notation (for example `C2` at each applicable end), and non-45-degree chamfers with leg length and angle (for example `2×30°`).
 - Shoulder transitions are unambiguous. Add fillet radii or undercuts when manufacturing requires them.
 - Bearing and fit seats use functionally plausible tolerance zones. Do not invent a fit without noting that parameters are assumed.
 - Keyway width, depth, and length are all specified; a `30x5` note alone is ambiguous unless the convention is explicitly defined.

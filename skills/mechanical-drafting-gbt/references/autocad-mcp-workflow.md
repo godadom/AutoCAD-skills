@@ -131,13 +131,13 @@ When the drawing is governed by GB/T and the user, source, and approved template
 Apply the contract to actual CAD state, not only delivery metadata:
 
 - Drawing units and insertion units.
-- Layer names, linetypes, and lineweights.
+- Layer names, linetypes, screen colors, and lineweights (prefer an approved GB/T `.dwt` template; otherwise follow `GB/T 14665-2012` / `GB/T 18229-2000` rules).
 - Text, dimension, leader, and table styles.
 - Paper-space layout, page setup, plot device, paper size, printable area, orientation, plot style, plot area, and scale mode.
 - Frame/title-block attributes, including the same sheet, projection, units, and scale values used by plotting.
 - External references, block definitions/attributes, fonts/SHX, plot styles, page setups, images, data links, custom/proxy objects, and support paths required for faithful plotting and editing.
 
-For Chinese text, verify the selected style against the applicable GB/T lettering requirements and the plotted artifact. Common AutoCAD mappings such as `gbenor` with `gbcbig`, or installed TrueType alternatives, are valid only after checking Chinese glyph coverage, technical-lettering proportions, missing/substituted symbols, text bounds, and PDF output.
+For Chinese text, verify the selected style against `GB/T 14691-1993` and `GB/T 14665-2012` Changfangsong (长仿宋体) requirements (width factor ~`0.7` / `0.67`–`0.7`, standard height series, Chinese height `>= 3.5 mm`) and the plotted artifact. AutoCAD mappings such as `gbenor.shx` with `gbcbig.shx`, or TrueType FangSong (`仿宋` / `仿宋_GB2312`) set to width factor `0.7` (not SimHei/黑体 as a default GB/T fallback), are valid only after checking Chinese glyph coverage, width factor, missing/substituted symbols, text bounds, and PDF output.
 
 Prefer a safe whitelisted variable-setting operation. Restrict variable names, types, and ranges; read values back after setting. Do not bypass the bridge with arbitrary LISP merely to change units or dimension variables.
 
@@ -226,7 +226,7 @@ For every release plot, explicitly set and verify:
 
 When the title block says `1:1`, require fixed 1:1 plotting. Record the calculated plot scale and reject a fit-to-paper result mislabeled as 1:1. Reopen the PDF and inspect full-sheet plus readable-detail views for blank output, clipping, overlaps, missing fonts/symbols, incorrect lineweights, and scale/title-block disagreement.
 
-Report `PLOT_SCALE_CONSISTENCY` with requested mode/scale, actual media/plot area/transform/computed scale, title-block declaration, and PDF evidence. If fit-to-page is used, do not show a numeric engineering scale such as `1:1`; use an approved non-scale designation such as `NTS` and record the plot mode as `FIT`.
+Report `PLOT_SCALE_CONSISTENCY` with requested mode/scale, actual media/plot area/transform/computed scale, title-block declaration, and PDF evidence. Formal GB/T drawings must use fixed standard ratios from `GB/T 14690-1993` (underline individual out-of-scale dimensions per `GB/T 4458.4-2003` rather than declaring `NTS`). If fit-to-page is used for a non-formal preview/concept sheet, do not show a numeric engineering scale such as `1:1`; use an explicit non-scale declaration such as `非比例` / `自适应预览` (or `NTS` only in English/foreign templates) and record the plot mode as `FIT`.
 
 ## Delivery and DXF Re-import
 

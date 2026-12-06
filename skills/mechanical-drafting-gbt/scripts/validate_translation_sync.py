@@ -14,15 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 MIRRORS = {
     "SKILL.md": (
         "SKILL.zh-CN.md",
-        "803436358d03adcf13d3b927ccd6e0663b90d73d0c9b18f63503e1a95f00aa6b",
+        "11e76c4ed130d7fff528652df05dbc776fbf6255eec91daa17108c8199b7867f",
     ),
     "references/gbt-drafting.md": (
         "references/zh-CN/gbt-drafting.md",
-        "112760800c7f331ccb0e2e80d47145f1406bfe94ff4475203f4777cdec967b54",
+        "c01ec0da3b46f661f0bfcf8075fc8e650826feeb45e0aa4071e87c20c0b2f598",
     ),
     "references/autocad-mcp-workflow.md": (
         "references/zh-CN/autocad-mcp-workflow.md",
-        "21ea750847bc29a1b32fbe0374316aa65c76c755a3ac5f2adfb450dcee29faae",
+        "5c66073ebcf491fe14ff726cf239b78246590b05cd7de9e9a9c98dfd8e746ff0",
     ),
     "references/complex-assembly-drafting.md": (
         "references/zh-CN/complex-assembly-drafting.md",
@@ -34,7 +34,7 @@ MIRRORS = {
     ),
     "references/drc-review.md": (
         "references/zh-CN/drc-review.md",
-        "74fb62174df21372d5c9ef91fa24a53e462191b8defe6fb7db7689c928a47ec3",
+        "8d072e27d0a98cf2005a20fc28d0224eb712bf4e88bfd531b30d25fa54c6e263",
     ),
 }
 
